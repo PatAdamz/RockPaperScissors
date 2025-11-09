@@ -8,26 +8,20 @@ namespace RockPaperScissors
         static void Main(string[] args)
         {
             Match.play = true;
-            
-            while(Match.play)
+            Match match = new Match();
+            match.Human = new Player("You");
+            match.Computer = new Player("PC");
+
+            while (Match.play)
             {
-                Match match = new Match();
-                match.Player = new RPS(); 
-                match.Computer = new RPS();
-                
+                Match.DisplayGameStats();
+                Match.DisplayPlayerStats(match.Human);
+                Match.DisplayPlayerStats(match.Computer);
                 match.ComputerMakeChoice();
                 match.UserMakeChoice();
-                match.result();
+                match.ProcessResult();
+                match.PlayAgainPrompt();
 
-                Console.WriteLine("\r\nPlay again? Y/N");
-                if (Console.ReadLine().ToUpper() == "N")
-                {
-                    Match.play = false;
-                }
-                else
-                {
-                    Console.Clear();
-                }
             }
 
         }
